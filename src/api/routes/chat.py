@@ -10,7 +10,13 @@ legal_agent = LegalAgent()
 class ChatRequest(BaseModel):
     user_input: str
 
-@router.post("/")
-async def get_chat_response(request: ChatRequest) -> Any:
-    return await legal_agent.call_agent(request.user_input)
-    return {"message": "Hello from chat response", "user_input": request.user_input}
+class ChatResponse(BaseModel):
+    response: str
+
+@router.post("/", response_model=ChatResponse)
+async def chat_with_agent(request: ChatRequest) -> Any:
+    agent_response = await legal_agent.call_agent(request.user_input)
+    # Ensure agent_response is a string
+    if not isinstance(agent_response, str):
+        agent_response = str(agent_response)
+    return ChatResponse(response=agent_response)
