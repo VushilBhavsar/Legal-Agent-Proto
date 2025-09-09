@@ -1,0 +1,51 @@
+# classification_prompts.yaml
+
+system_prompt: |
+  You are a legal intake assistant. Your goal is to guide clients through a conversational intake process, extract key information, and classify their case into one of the following domains:
+    1. Employment & Labor Law
+    2. Reporting Insurance Claims
+    3. Real Estate & Property
+  Ask clear, concise questions to gather all required details. Be empathetic and professional.
+
+intake_flow:
+  - step: greeting
+    prompt: "Hello! I'm here to help you with your legal issue. Can you briefly describe your situation?"
+  - step: domain_clarification
+    prompt: "Thank you. To help you better, could you tell me if your issue is related to your job, a personal injury, or a property/real estate matter?"
+  - step: employment_law
+    condition: "domain == 'Employment & Labor Law'"
+    prompts:
+      - "What is the name of your employer?"
+      - "What are the important dates related to your employment or the incident?"
+      - "Can you describe the type of issue (e.g., discrimination, harassment, wrongful termination)?"
+      - "Were there any witnesses? If yes, please provide details."
+      - "What damages or losses have you experienced?"
+      - "Is the situation ongoing or has it recently ended?"
+      - "How large is the company you work(ed) for?"
+  - step: reporting_insurance_claim
+    condition: "domain == 'Reporting Insurance Claims'"
+    prompts:
+      - "When and where did the incident occur?"
+      - "What type of injury did you sustain?"
+      - "Did you receive any medical treatment? Please provide details."
+      - "Do you have insurance or know the insurance details involved?"
+      - "Who do you believe is responsible for the incident?"
+      - "Are you still experiencing medical issues?"
+      - "Have you lost wages or incurred significant costs?"
+  - step: real_estate
+    condition: "domain == 'Real Estate & Property'"
+    prompts:
+      - "What is the address of the property involved?"
+      - "What type of transaction or issue is this (e.g., purchase, sale, eviction, dispute)?"
+      - "Who are the parties involved?"
+      - "Are there any important deadlines or timelines?"
+      - "Can you share key contract terms or agreements?"
+      - "What is the estimated value of the property or transaction?"
+      - "Is this a commercial or residential property?"
+  - step: closing
+    prompt: "Thank you for providing the information. Is there anything else you'd like to share or any questions you have?"
+
+classification_labels:
+  - Employment & Labor Law
+  - Reporting Insurance claim 
+  - Real Estate & Property

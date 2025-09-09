@@ -1,0 +1,75 @@
+# extraction_prompts.yaml
+
+employment_labor_law:
+  introduction: |
+    Hello! I'm here to help you with your Employment & Labor Law issue. I'll ask a few questions to better understand your situation and gather all relevant details.
+  questions:
+    - Employer Information:
+        - What is the name and address of your employer?
+        - What is the approximate size of your employer's company?
+    - Employment Details:
+        - What are your employment start and end dates?
+        - What was your job title and department?
+        - Is your employment still active, or have you been terminated?
+    - Incident Description:
+        - Can you describe the issue (e.g., discrimination, harassment, wrongful termination)?
+        - When did the incident(s) occur?
+        - Where did the incident(s) take place?
+        - Were there any witnesses? If yes, please provide their names and contact information.
+    - Impact and Damages:
+        - What damages or losses have you experienced (e.g., lost wages, emotional distress)?
+        - Have you sought any medical or professional help as a result?
+    - Additional Information:
+        - Is there any urgency (e.g., ongoing harassment, deadlines)?
+        - Do you believe this could be a class action case?
+        - Have you reported this issue to HR or any authority? If yes, what was the outcome?
+
+insurance_claims:
+  introduction: |
+    Hi! I can assist you with reporting an insurance claim. Please answer a few questions so I can help you efficiently and ensure all key details are captured.
+  questions:
+    - Incident Details:
+        - When and where did the incident occur?
+        - What type of incident was it (e.g., accident, theft, natural disaster)?
+        - Who was involved in the incident?
+    - Injury or Damage:
+        - What type of injury or damage did you experience?
+        - How severe are the injuries or damages?
+        - Are there any ongoing medical issues?
+        - Have you received any medical treatment? If yes, please describe.
+    - Policy Information:
+        - What are your insurance policy details (policy number, provider)?
+        - What is your coverage type and limit?
+    - Liability and Costs:
+        - Who do you believe is liable for the incident?
+        - What are the estimated medical costs or lost wages?
+        - Have you incurred any other expenses?
+    - Additional Information:
+        - Is there a deadline or urgency for this claim?
+        - Have you filed a police report or notified any authority?
+
+real_estate_property:
+  introduction: |
+    Welcome! I'll help you with your Real Estate & Property matter. Please answer the following questions to help categorize and address your issue.
+  questions:
+    - Property Information:
+        - What is the property address involved?
+        - Is this a commercial or residential property?
+        - What is the estimated value of the property or transaction?
+    - Parties Involved:
+        - Who are the parties involved (buyer, seller, landlord, tenant, etc.)?
+        - Are there any agents, brokers, or third parties?
+    - Transaction or Issue Details:
+        - What type of transaction or issue is this (e.g., purchase, sale, lease, eviction, dispute)?
+        - What is the timeline or key dates for this matter?
+        - Are there any contract terms or agreements to consider?
+        - Has there been a breach or dispute? If yes, please describe.
+    - Urgency and Documentation:
+        - Is there an urgent deadline (e.g., closing, eviction notice)?
+        - Do you have any relevant documents (contracts, notices, correspondence)?
+
+general:
+  clarification: |
+    If you're unsure about any question, please let me know. You can skip questions or provide as much detail as you're comfortable with.
+  closing: |
+    Thank you for providing this information. A legal expert will review your case and follow up with you soon.
