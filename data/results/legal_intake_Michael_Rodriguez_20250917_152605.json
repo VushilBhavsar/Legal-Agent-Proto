@@ -1,0 +1,26 @@
+{
+  "timestamp": "2025-09-17T15:26:05.191174",
+  "case_info": {
+    "domain": "Insurance Claims",
+    "phase": "classification",
+    "total_conversation_turns": 9
+  },
+  "extracted_entities": {
+    "email": "m.rodriguez2024@gmail.com",
+    "contact_number": "555-234-5678",
+    "full_name": "Michael Rodriguez",
+    "address": "789 Pine Street, Denver, CO 80202",
+    "incident_date": "December 28th, 2024",
+    "injury_type": "broken leg, concussion, and severe whiplash, leg",
+    "medical_treatment": "and seeing Dr, Denver General Hospital",
+    "insurance_details": "State Farm is with SF-789456123",
+    "liable_parties": "Kevin Thompson The other was Kevin (Geico insurance)",
+    "medical_costs": "$15,000",
+    "lost_wages": "$, (6 weeks missed work)"
+  },
+  "classification_result": {},
+  "conversation_summary": {
+    "total_messages": 9,
+    "entities_count": 11
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-09-17T15:25:50.815850",
+  "case_info": {
+    "domain": "Insurance Claims",
+    "phase": "extraction",
+    "total_conversation_turns": 7
+  },
+  "extracted_entities": {
+    "email": "m.rodriguez2024@gmail.com",
+    "contact_number": "555-234-5678",
+    "full_name": "Michael Rodriguez",
+    "address": "789 Pine Street, Denver, CO 80202",
+    "incident_date": "December 28th, 2024",
+    "injury_type": "broken leg, concussion, and severe whiplash, leg",
+    "medical_treatment": "and seeing Dr, Denver General Hospital"
+  },
+  "classification_result": {},
+  "conversation_summary": {
+    "total_messages": 7,
+    "entities_count": 7
+  }
+}
