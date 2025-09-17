@@ -1,0 +1,26 @@
+{
+  "timestamp": "2025-09-17T12:58:35.668453",
+  "case_info": {
+    "domain": "Employment & Labor Law",
+    "phase": "classification",
+    "total_conversation_turns": 9
+  },
+  "extracted_entities": {
+    "email": "sarah.j@email.com",
+    "contact_number": "555-987-6543",
+    "full_name": "Sarah Johnson",
+    "address": "456 Oak Avenue, Springfield, IL 62701",
+    "employer_name": "DataCorp",
+    "employment_dates": "March 2020 to January 10th, 2025",
+    "violation_type": "wrongful termination and harassment",
+    "termination": true,
+    "harassment": true,
+    "witnesses": "my colleague Lisa Chen and Tom Rodriguez who both saw incidents",
+    "damages": "$75,000 for lost wages, emotional distress, punitive damages"
+  },
+  "classification_result": {},
+  "conversation_summary": {
+    "total_messages": 9,
+    "entities_count": 11
+  }
+}

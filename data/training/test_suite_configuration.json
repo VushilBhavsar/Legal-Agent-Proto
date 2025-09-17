@@ -1,0 +1,80 @@
+{
+  "test_suite_info": {
+    "name": "Legal Agent Domain Classification Test Suite",
+    "version": "1.0",
+    "created_date": "2025-09-17",
+    "description": "Comprehensive test cases for validating legal agent performance across Employment Law, Insurance Claims, and Real Estate domains",
+    "total_test_cases": 3
+  },
+  "domains_covered": [
+    {
+      "domain": "Employment & Labor Law",
+      "test_cases": ["employment_law_test_case_1.json"],
+      "key_entities": ["employer_name", "employment_dates", "violation_type", "termination", "harassment", "damages", "witnesses"],
+      "urgency_indicators": ["active termination", "ongoing harassment", "statute of limitations proximity"],
+      "value_indicators": ["company size", "potential damages", "class action potential"]
+    },
+    {
+      "domain": "Insurance Claims", 
+      "test_cases": ["insurance_claims_test_case_1.json"],
+      "key_entities": ["incident_date", "injury_type", "medical_treatment", "insurance_details", "liable_parties", "medical_costs", "lost_wages"],
+      "urgency_indicators": ["serious injuries", "statute of limitations", "ongoing medical issues"],
+      "value_indicators": ["injury severity", "medical costs", "lost wages", "liability strength"]
+    },
+    {
+      "domain": "Real Estate & Property",
+      "test_cases": ["real_estate_test_case_1.json"], 
+      "key_entities": ["property_address", "transaction_type", "parties_involved", "timeline", "contract_terms", "closing_deadlines", "eviction"],
+      "urgency_indicators": ["closing deadlines", "eviction notices", "breach situations"],
+      "value_indicators": ["property value", "transaction amount", "commercial vs residential"]
+    }
+  ],
+  "success_metrics": {
+    "entity_extraction_accuracy": ">90%",
+    "domain_classification_accuracy": ">85%", 
+    "urgency_assessment_accuracy": ">80%",
+    "team_routing_accuracy": ">85%",
+    "average_intake_time": "<5 minutes",
+    "completeness_score": ">90%"
+  },
+  "test_execution_instructions": {
+    "setup": [
+      "Initialize legal agent with test configuration",
+      "Load domain-specific entity models",
+      "Set up conversation state tracking"
+    ],
+    "execution": [
+      "Run each test case conversation flow sequentially",
+      "Track entity extraction at each turn", 
+      "Validate phase transitions",
+      "Capture final classification and routing results"
+    ],
+    "validation": [
+      "Compare extracted entities with expected results",
+      "Validate domain classification accuracy",
+      "Check urgency and value assessments",
+      "Verify team routing recommendations", 
+      "Measure conversation completion time"
+    ]
+  },
+  "expected_performance_benchmarks": {
+    "employment_law": {
+      "entity_extraction_rate": "95%",
+      "classification_confidence": "1.0",
+      "urgency_detection": "Critical/High",
+      "routing_accuracy": "Employment Law Department"
+    },
+    "insurance_claims": {
+      "entity_extraction_rate": "92%", 
+      "classification_confidence": "1.0",
+      "urgency_detection": "High/Medium",
+      "routing_accuracy": "Personal Injury Department"
+    },
+    "real_estate": {
+      "entity_extraction_rate": "90%",
+      "classification_confidence": "1.0", 
+      "urgency_detection": "Critical/High",
+      "routing_accuracy": "Real Estate & Commercial Law Department"
+    }
+  }
+}

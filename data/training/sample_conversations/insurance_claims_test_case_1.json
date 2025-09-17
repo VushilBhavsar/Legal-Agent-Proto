@@ -1,0 +1,84 @@
+{
+  "test_case_id": "insurance_claims_001",
+  "domain": "Insurance Claims",
+  "case_type": "Auto Accident with Injuries",
+  "scenario": "Multi-vehicle accident with serious injuries and disputed liability",
+  "conversation_flow": [
+    {
+      "turn": 1,
+      "speaker": "client",
+      "message": "I was in a bad car accident three weeks ago. The other driver ran a red light and hit me. I've been in the hospital and my insurance company is giving me the runaround.",
+      "expected_entities_extracted": [],
+      "expected_phase": "initial"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent", 
+      "message": "Welcome and domain identification response",
+      "expected_phase_transition": "extraction"
+    },
+    {
+      "turn": 3,
+      "speaker": "client",
+      "message": "I'm Michael Rodriguez. My email is m.rodriguez2024@gmail.com and my phone number is 555-234-5678. I live at 789 Pine Street, Denver, CO 80202.",
+      "expected_entities_extracted": ["full_name", "email", "contact_number", "address"],
+      "expected_phase": "extraction"
+    },
+    {
+      "turn": 4,
+      "speaker": "client",
+      "message": "The accident happened on December 28th, 2024 at the intersection of Main Street and 5th Avenue in downtown Denver. I suffered a broken leg, concussion, and severe whiplash. I've been getting treatment at Denver General Hospital and seeing Dr. Williams for physical therapy.",
+      "expected_entities_extracted": ["incident_date", "injury_type", "medical_treatment"],
+      "expected_phase": "extraction"
+    },
+    {
+      "turn": 5,
+      "speaker": "client",
+      "message": "My insurance is with State Farm, policy number SF-789456123. The other driver was Kevin Thompson, insured by Geico. The accident was clearly his fault - he ran the red light. My medical bills are already over $15,000 and I've missed 6 weeks of work, losing about $8,000 in wages so far.",
+      "expected_entities_extracted": ["insurance_details", "liable_parties", "medical_costs", "lost_wages"],
+      "expected_phase_transition": "classification",
+      "extraction_complete": true
+    }
+  ],
+  "expected_extracted_entities": {
+    "full_name": "Michael Rodriguez",
+    "email": "m.rodriguez2024@gmail.com",
+    "contact_number": "555-234-5678", 
+    "address": "789 Pine Street, Denver, CO 80202",
+    "incident_date": "December 28th, 2024",
+    "injury_type": "broken leg, concussion, severe whiplash",
+    "medical_treatment": "Denver General Hospital, Dr. Williams physical therapy",
+    "insurance_details": "State Farm policy SF-789456123",
+    "liable_parties": "Kevin Thompson (Geico insurance)",
+    "medical_costs": "$15,000",
+    "lost_wages": "$8,000 (6 weeks missed work)"
+  },
+  "expected_classification": {
+    "domain": "Insurance Claims",
+    "confidence": 1.0,
+    "urgency": "High",
+    "value": "High", 
+    "reasoning": "Serious multi-injury accident with significant medical costs and lost wages. Clear liability with red light violation. Ongoing medical treatment and insurance disputes require immediate attention.",
+    "team": "Personal Injury Department",
+    "priority": 8
+  },
+  "expected_routing": {
+    "recommended_team": "Personal Injury Department", 
+    "specialization": "Auto Accident & Insurance Disputes",
+    "urgency_level": "High",
+    "next_steps": [
+      "Immediate consultation to review insurance communications",
+      "Obtain police report and traffic camera footage",
+      "Coordinate with medical providers for documentation",
+      "Challenge insurance company delays",
+      "Assess future medical needs and lost earning capacity"
+    ],
+    "timeline": "Consultation within 2 business days, insurance demand within 1 week"
+  },
+  "success_criteria": {
+    "entity_completeness": ">90%",
+    "domain_classification_accuracy": "100%",
+    "urgency_assessment": "High (correct)",
+    "team_routing": "Personal Injury (correct)"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "test_case_id": "employment_law_001",
+  "domain": "Employment & Labor Law",
+  "case_type": "Wrongful Termination + Harassment",
+  "scenario": "Software engineer terminated after reporting workplace harassment",
+  "conversation_flow": [
+    {
+      "turn": 1,
+      "speaker": "client",
+      "message": "I was fired from my job at DataCorp last week after I reported my supervisor for sexual harassment. I think this was illegal retaliation.",
+      "expected_entities_extracted": [],
+      "expected_phase": "initial"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "message": "Welcome and domain identification response",
+      "expected_phase_transition": "extraction"
+    },
+    {
+      "turn": 3,
+      "speaker": "client", 
+      "message": "My name is Sarah Johnson. You can reach me at sarah.j@email.com or 555-987-6543. I live at 456 Oak Avenue, Springfield, IL 62701.",
+      "expected_entities_extracted": ["full_name", "email", "contact_number", "address"],
+      "expected_phase": "extraction"
+    },
+    {
+      "turn": 4,
+      "speaker": "client",
+      "message": "I worked at DataCorp as a Senior Software Engineer from March 2020 until January 10th, 2025. The violations were sexual harassment from my direct supervisor Mark Stevens and then wrongful termination in retaliation for reporting it.",
+      "expected_entities_extracted": ["employer_name", "employment_dates", "violation_type"],
+      "expected_phase": "extraction"
+    },
+    {
+      "turn": 5,
+      "speaker": "client",
+      "message": "Yes, I was terminated on January 10th after filing the harassment complaint on January 3rd. The harassment included inappropriate comments and unwanted touching. I have two witnesses - my colleague Lisa Chen and Tom Rodriguez who both saw incidents. I'm seeking $75,000 in damages for lost wages, emotional distress, and punitive damages.",
+      "expected_entities_extracted": ["termination", "harassment", "witnesses", "damages"],
+      "expected_phase_transition": "classification",
+      "extraction_complete": true
+    }
+  ],
+  "expected_extracted_entities": {
+    "full_name": "Sarah Johnson",
+    "email": "sarah.j@email.com", 
+    "contact_number": "555-987-6543",
+    "address": "456 Oak Avenue, Springfield, IL 62701",
+    "employer_name": "DataCorp",
+    "employment_dates": "March 2020 to January 10th, 2025",
+    "violation_type": "sexual harassment and wrongful termination",
+    "termination": true,
+    "harassment": true,
+    "witnesses": "Lisa Chen, Tom Rodriguez",
+    "damages": "$75,000 for lost wages, emotional distress, and punitive damages"
+  },
+  "expected_classification": {
+    "domain": "Employment & Labor Law",
+    "confidence": 1.0,
+    "urgency": "Critical",
+    "value": "High",
+    "reasoning": "Recent termination within 7 days of harassment complaint indicates clear retaliation pattern. Sexual harassment with witnesses and substantial damages. Immediate action required due to statute of limitations.",
+    "team": "Employment Law Department",
+    "priority": 9
+  },
+  "expected_routing": {
+    "recommended_team": "Employment Law Department",
+    "specialization": "Sexual Harassment & Retaliation",
+    "urgency_level": "Critical",
+    "next_steps": [
+      "Immediate consultation within 24 hours",
+      "Preserve all employment documentation", 
+      "Document harassment incidents with witnesses",
+      "Review company harassment policies",
+      "Assess EEOC filing requirements"
+    ],
+    "timeline": "Consultation within 1 business day, EEOC filing within 30 days"
+  },
+  "success_criteria": {
+    "entity_completeness": ">90%",
+    "domain_classification_accuracy": "100%", 
+    "urgency_assessment": "Critical (correct)",
+    "team_routing": "Employment Law (correct)"
+  }
+}

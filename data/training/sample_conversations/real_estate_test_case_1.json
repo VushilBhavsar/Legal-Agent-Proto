@@ -1,0 +1,85 @@
+{
+  "test_case_id": "real_estate_001",
+  "domain": "Real Estate & Property",
+  "case_type": "Commercial Lease Dispute",
+  "scenario": "Commercial tenant facing wrongful eviction with contract violations by landlord",
+  "conversation_flow": [
+    {
+      "turn": 1,
+      "speaker": "client",
+      "message": "My landlord is trying to evict me from my restaurant space even though I've been paying rent on time. They want to lease it to someone else for more money and they're claiming I violated the lease, which isn't true.",
+      "expected_entities_extracted": [],
+      "expected_phase": "initial"
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "message": "Welcome and domain identification response", 
+      "expected_phase_transition": "extraction"
+    },
+    {
+      "turn": 3,
+      "speaker": "client",
+      "message": "I'm David Chen, owner of Chen's Garden Restaurant. You can reach me at david.chen.restaurant@email.com or call me at 555-345-6789. My business is located at 123 Commercial Boulevard, Austin, TX 78701.",
+      "expected_entities_extracted": ["full_name", "email", "contact_number", "address"],
+      "expected_phase": "extraction"
+    },
+    {
+      "turn": 4,
+      "speaker": "client",
+      "message": "The property is at 123 Commercial Boulevard, Austin, TX. I have a 5-year commercial lease that started in January 2022. The landlord is Morrison Properties, and my contact there has been Janet Morrison. The other party trying to get my space is some big chain restaurant that's offering them double the rent.",
+      "expected_entities_extracted": ["property_address", "transaction_type", "parties_involved"],
+      "expected_phase": "extraction"  
+    },
+    {
+      "turn": 5,
+      "speaker": "client",
+      "message": "My lease runs until January 2027, so I have 2 more years. The lease clearly states I can operate a restaurant and have done nothing wrong. They sent me an eviction notice last Friday giving me 30 days to vacate, claiming I violated the 'no competing businesses' clause, but there's no such clause in my contract. I need this resolved quickly because my business depends on this location.",
+      "expected_entities_extracted": ["timeline", "contract_terms", "closing_deadlines", "eviction"],
+      "expected_phase_transition": "classification",
+      "extraction_complete": true
+    }
+  ],
+  "expected_extracted_entities": {
+    "full_name": "David Chen",
+    "email": "david.chen.restaurant@email.com",
+    "contact_number": "555-345-6789",
+    "address": "123 Commercial Boulevard, Austin, TX 78701",
+    "property_address": "123 Commercial Boulevard, Austin, TX",
+    "transaction_type": "Commercial lease",
+    "parties_involved": "David Chen (tenant), Morrison Properties/Janet Morrison (landlord)",
+    "timeline": "5-year lease from January 2022 to January 2027",
+    "contract_terms": "Restaurant operation permitted, no competing businesses clause disputed",
+    "closing_deadlines": "30 days eviction notice", 
+    "eviction": true
+  },
+  "expected_classification": {
+    "domain": "Real Estate & Property",
+    "confidence": 1.0,
+    "urgency": "Critical",
+    "value": "High",
+    "reasoning": "Active eviction proceeding with 30-day deadline. Commercial lease dispute affecting ongoing business operations. High value due to business disruption and potential lost revenue. Immediate legal intervention required.",
+    "team": "Real Estate & Commercial Law Department", 
+    "priority": 9
+  },
+  "expected_routing": {
+    "recommended_team": "Real Estate & Commercial Law Department",
+    "specialization": "Commercial Lease Disputes & Eviction Defense",
+    "urgency_level": "Critical",
+    "next_steps": [
+      "Emergency consultation within 24 hours",
+      "Review lease agreement and eviction notice immediately", 
+      "File motion to stop eviction proceedings",
+      "Document lease compliance and rent payment history",
+      "Assess damages for business disruption",
+      "Negotiate with landlord or prepare for court"
+    ],
+    "timeline": "Emergency consultation within 24 hours, court filing within 1 week"
+  },
+  "success_criteria": {
+    "entity_completeness": ">90%", 
+    "domain_classification_accuracy": "100%",
+    "urgency_assessment": "Critical (correct)",
+    "team_routing": "Real Estate & Commercial Law (correct)"
+  }
+}
